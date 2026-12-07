@@ -44,6 +44,7 @@ b. Global Data
 
 #### C++
 
+```cpp
 // Before: x, y, w, h have to be repeated everywhere together
 void drawRect(int x, int y, int w, int h);
 bool contains(int x, int y, int w, int h, int px, int py);
@@ -57,9 +58,11 @@ struct Rect {
     }
 };
 void drawRect(const Rect& r);
+```
 
 #### JavaScript
 
+```javascript
 // Before: amount and currency are always passed as a pair
 function addPrices(a, aCur, b, bCur) {
   if (aCur !== bCur) {
@@ -80,6 +83,7 @@ class Money {
     return new Money(this.amount + other.amount, this.currency);
   }
 }
+```
 
 ## b. Global Data
 
@@ -114,8 +118,9 @@ class Money {
 
 ### b. Code Examples Across Languages
 
-#### ```csharp
+#### C\#
 
+```csharp
 // Before: mutable static state that can be changed by any class
 public static class AppConfig
 {
@@ -139,9 +144,11 @@ public class Invoice
 
     public decimal Total(decimal subtotal) => subtotal * (1 + _tax.Rate);
 }
+```
 
 #### TypeScript
 
+```typescript
 // Before: an exported mutable counter that can be altered by any module
 export let requestCount = 0;
 export function handleRequest() { requestCount++; }
@@ -158,3 +165,4 @@ export class RequestCounter {
 export function handleRequest(counter: RequestCounter) {
   counter.increment();
 }
+```
